@@ -11,18 +11,18 @@ Guia: "Instalar o Expo Router", "Ajustar o package.json e o app.json", "Criar as
 PDF: RF01, seção 5.2, mapa de rotas.
 
 ## Tarefas
-- [ ] Criar a branch `feature/navegacao` a partir da `develop`
-- [ ] Instalar o Expo Router e as dependências indicadas no guia (`npx expo install ...`)
-- [ ] No `package.json`, trocar `main` para `expo-router/entry`
-- [ ] No `app.json`, dentro de `expo`, adicionar `"scheme": "foundit"`
-- [ ] Apagar `App.tsx` e `index.ts` da raiz
-- [ ] Criar as pastas da seção 5.2 (vazias quando não houver arquivo)
-- [ ] Criar `app/_layout.tsx` com a pilha: abas, `item/[id]`, `novo` (modal), `login` (modal)
-- [ ] Criar `app/(tabs)/_layout.tsx` com 3 abas (Mural, Mapa, Perfil) e ícones
-- [ ] Criar `app/(tabs)/index.tsx`, `mapa.tsx` e `perfil.tsx` com um `View` e um `Text` cada
-- [ ] Criar `app/item/[id].tsx` lendo o id com `useLocalSearchParams`
-- [ ] Criar `app/novo.tsx` e `app/login.tsx` com um `View` e um `Text` cada
-- [ ] Testar no celular e fazer o merge na `develop`
+- [x] Criar a branch `feature/navegacao` a partir da `develop`
+- [x] Instalar o Expo Router e as dependências indicadas no guia (`npx expo install ...`)
+- [x] No `package.json`, trocar `main` para `expo-router/entry`
+- [x] No `app.json`, dentro de `expo`, adicionar `"scheme": "foundit"`
+- [x] Apagar `App.tsx` e `index.ts` da raiz
+- [x] Criar as pastas da seção 5.2 (vazias quando não houver arquivo)
+- [x] Criar `app/_layout.tsx` com a pilha: abas, `item/[id]`, `novo` (modal), `login` (modal)
+- [x] Criar `app/(tabs)/_layout.tsx` com 3 abas (Mural, Mapa, Perfil) e ícones
+- [x] Criar `app/(tabs)/index.tsx`, `mapa.tsx` e `perfil.tsx` com um `View` e um `Text` cada
+- [x] Criar `app/item/[id].tsx` lendo o id com `useLocalSearchParams`
+- [x] Criar `app/novo.tsx` e `app/login.tsx` com um `View` e um `Text` cada
+- [x] Testar no celular e fazer o merge na `develop`
 
 ## Fora do escopo
 - `Stack.Protected` (vem na etapa 11).
@@ -30,10 +30,10 @@ PDF: RF01, seção 5.2, mapa de rotas.
 - Dados da API.
 
 ## Critério de pronto
-- [ ] Aparecem 3 abas com ícones
-- [ ] `/item/7` abre o detalhe com a seta de voltar
-- [ ] `novo` e `login` abrem por cima, como modal
-- [ ] Nenhum erro "No routes found"
+- [x] Aparecem 3 abas com ícones
+- [x] `/item/7` abre o detalhe com a seta de voltar
+- [x] `novo` e `login` abrem por cima, como modal
+- [x] Nenhum erro "No routes found"
 
 ## Commits
 - `feat: cria abas do mural, mapa e perfil e rotas do detalhe, login e publicar`
