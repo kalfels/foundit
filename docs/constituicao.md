@@ -73,7 +73,7 @@ README.md
 ## 7. Git e GitHub
 
 - Branches: `main` (código final), `develop` (integração), `feature/...` saindo da `develop`.
-- Branches planejadas: `feature/navegacao` (etapas 01 e 02), `feature/mural` (etapas 03 a 09), `feature/publicar` (etapas 10 a 14), `feature/testes` (etapa 16), `feature/offline` (etapa 17). Não apague as branches após o merge.
+- Branches planejadas: `feature/navegacao` (etapas 01 e 02), `feature/mural` (etapas 03 a 08), `feature/mapa` (etapa 09), `feature/publicar` (etapas 10 a 14), `feature/testes` (etapa 16), `feature/offline` (etapa 17). Não apague as branches após o merge.
 - Merge de feature na `develop` ao fim de cada etapa de fechamento de branch. A `develop` vai para a `main` só na etapa 20.
 - Commits: mínimo de 8, mensagens no padrão `feat: ...` ou `docs: ...`, sem acentos, como nos exemplos do PDF (seção 12).
 - Antes de cada commit: `git status`, `git diff` lido pela pessoa, mensagem aprovada.

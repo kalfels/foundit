@@ -1,6 +1,7 @@
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Alert, Image, Linking, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import MapView, { Marker } from 'react-native-maps';
 import { Aviso } from '../../components/Aviso';
 import { BotaoAcao } from '../../components/BotaoAcao';
 import { iconesPorCategoria } from '../../components/CartaoItem';
@@ -71,6 +72,22 @@ export default function ItemScreen() {
           <Text style={styles.linha}>Publicado por: {item.nomeContato}</Text>
         </View>
 
+        {item.coordenada && (
+          <MapView
+            style={styles.mapaPequeno}
+            scrollEnabled={false}
+            zoomEnabled={false}
+            rotateEnabled={false}
+            pitchEnabled={false}
+            initialRegion={{
+              ...item.coordenada,
+              latitudeDelta: 0.005,
+              longitudeDelta: 0.005,
+            }}>
+            <Marker coordinate={item.coordenada} pinColor={cor} />
+          </MapView>
+        )}
+
         {!resolvido && <BotaoAcao texto={textoBotaoWhatsApp(item)} onPress={abrirWhatsApp} />}
         <BotaoAcao texto="Compartilhar" vazado onPress={compartilhar} />
       </ScrollView>
@@ -104,4 +121,5 @@ const styles = StyleSheet.create({
     backgroundColor: tema.cores.superficie,
   },
   linha: { color: tema.cores.texto, fontSize: 15 },
+  mapaPequeno: { height: 180, borderRadius: tema.raio.medio },
 });
