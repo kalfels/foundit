@@ -28,7 +28,7 @@ Guia: "PATCH e DELETE no serviço", "As ações no Context", "Os botões do dono
 - [x] Item do Bruno, logada como Ana: aparecem WhatsApp e compartilhar
 - [x] Resolvido vai para o fim com selo RESOLVIDO
 - [x] Apagado some do mural e do `db.json`
-- [ ] Merge da `feature/publicar` na `develop`
+- [x] Merge da `feature/publicar` na `develop`
 
 ## Commit
 `feat: dono resolve e apaga anuncio com patch e delete`
