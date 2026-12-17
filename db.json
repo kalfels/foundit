@@ -1,0 +1,98 @@
+{
+  "itens": [
+    {
+      "id": "1",
+      "tipo": "achado",
+      "titulo": "Chave com chaveiro de coruja",
+      "descricao": "Molho com 3 chaves e um chaveiro de coruja azul.",
+      "categoria": "Chaves",
+      "local": "Salseiros, perto do ponto de ônibus da rua principal",
+      "coordenada": { "latitude": -26.9296, "longitude": -48.6512 },
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-11-20T14:30:00.000Z",
+      "usuarioId": "1",
+      "nomeContato": "Ana",
+      "whatsapp": "48999990001"
+    },
+    {
+      "id": "2",
+      "tipo": "perdido",
+      "titulo": "Carteira preta de couro",
+      "descricao": "Carteira preta com documentos no nome de Bruno. Perdi na saída do mercado.",
+      "categoria": "Documentos",
+      "local": "Salseiros, em frente ao mercado do bairro",
+      "coordenada": { "latitude": -26.9287, "longitude": -48.6498 },
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-11-21T09:15:00.000Z",
+      "usuarioId": "2",
+      "nomeContato": "Bruno",
+      "whatsapp": "48999990002"
+    },
+    {
+      "id": "3",
+      "tipo": "achado",
+      "titulo": "Gato laranja sem coleira",
+      "descricao": "Gato laranja, dócil, encontrado perto da praça. Está com a vizinhança.",
+      "categoria": "Pets",
+      "local": "Salseiros, praça do bairro",
+      "coordenada": null,
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-11-22T18:00:00.000Z",
+      "usuarioId": "2",
+      "nomeContato": "Bruno",
+      "whatsapp": "48999990002"
+    },
+    {
+      "id": "4",
+      "tipo": "perdido",
+      "titulo": "Celular Samsung azul",
+      "descricao": "Capinha azul transparente. Perdido durante a corrida no fim da tarde.",
+      "categoria": "Eletrônicos",
+      "local": "Salseiros, trecho da rua principal",
+      "coordenada": { "latitude": -26.9301, "longitude": -48.6523 },
+      "foto": "",
+      "status": "resolvido",
+      "criadoEm": "2026-11-23T20:40:00.000Z",
+      "usuarioId": "1",
+      "nomeContato": "Ana",
+      "whatsapp": "48999990001"
+    },
+    {
+      "id": "5",
+      "tipo": "achado",
+      "titulo": "Blusa de moletom cinza",
+      "descricao": "Moletom cinza tamanho M, esquecido no banco da praça.",
+      "categoria": "Roupas",
+      "local": "Salseiros, banco da praça",
+      "coordenada": null,
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-11-24T11:05:00.000Z",
+      "usuarioId": "1",
+      "nomeContato": "Ana",
+      "whatsapp": "48999990001"
+    },
+    {
+      "id": "6",
+      "tipo": "perdido",
+      "titulo": "Molho de chaves com chaveiro de estrela",
+      "descricao": "Três chaves e um chaveiro de estrela dourada. Perdi em algum ponto entre casa e mercado.",
+      "categoria": "Chaves",
+      "local": "Salseiros, caminho entre a rua principal e o mercado",
+      "coordenada": { "latitude": -26.9291, "longitude": -48.6505 },
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-11-25T07:50:00.000Z",
+      "usuarioId": "2",
+      "nomeContato": "Bruno",
+      "whatsapp": "48999990002"
+    }
+  ],
+  "usuarios": [
+    { "id": "1", "nome": "Ana", "email": "ana@foundit.app", "senha": "123456", "whatsapp": "48999990001" },
+    { "id": "2", "nome": "Bruno", "email": "bruno@foundit.app", "senha": "123456", "whatsapp": "48999990002" }
+  ]
+}
