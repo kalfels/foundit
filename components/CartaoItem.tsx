@@ -9,9 +9,9 @@ type CartaoItemProps = {
   onPress: () => void;
 };
 
-type NomeIcone = ComponentProps<typeof Ionicons>['name'];
+export type NomeIcone = ComponentProps<typeof Ionicons>['name'];
 
-const iconesPorCategoria: Record<Categoria, NomeIcone> = {
+export const iconesPorCategoria: Record<Categoria, NomeIcone> = {
   Documentos: 'card-outline',
   Eletrônicos: 'phone-portrait-outline',
   Chaves: 'key-outline',

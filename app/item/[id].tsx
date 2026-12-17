@@ -1,16 +1,107 @@
-import { useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import Ionicons from '@react-native-vector-icons/ionicons';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { Alert, Image, Linking, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Aviso } from '../../components/Aviso';
+import { BotaoAcao } from '../../components/BotaoAcao';
+import { iconesPorCategoria } from '../../components/CartaoItem';
+import { useItens } from '../../contexts/ItensContext';
+import { tema } from '../../theme';
+import { montarLinkWhatsApp, textoBotaoWhatsApp } from '../../utils/whatsapp';
 
 export default function ItemScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { itens, carregando } = useItens();
+  const item = itens.find((i) => i.id === id);
+
+  if (!item) {
+    return (
+      <View style={styles.centralizado}>
+        {carregando ? <Text style={styles.textoSecundario}>Carregando…</Text> : <Aviso mensagem="Item não encontrado." />}
+      </View>
+    );
+  }
+
+  const perdido = item.tipo === 'perdido';
+  const resolvido = item.status === 'resolvido';
+  const cor = perdido ? tema.cores.perdido : tema.cores.achado;
+  const data = new Date(item.criadoEm).toLocaleDateString('pt-BR');
+
+  async function abrirWhatsApp() {
+    try {
+      await Linking.openURL(montarLinkWhatsApp(item!));
+    } catch {
+      Alert.alert('Não foi possível abrir o WhatsApp', 'Verifique se o aplicativo está instalado.');
+    }
+  }
+
+  async function compartilhar() {
+    try {
+      await Share.share({
+        message: `${perdido ? 'Perdido' : 'Achado'}: ${item!.titulo} (${item!.local}) - FoundIt!`,
+      });
+    } catch {
+      Alert.alert('Não foi possível compartilhar', 'Tente novamente.');
+    }
+  }
 
   return (
-    <View style={styles.container}>
-      <Text>Item {id}</Text>
-    </View>
+    <>
+      <Stack.Screen options={{ title: perdido ? 'Item perdido' : 'Item achado' }} />
+      <ScrollView contentContainerStyle={styles.container}>
+        {item.foto ? (
+          <Image source={{ uri: item.foto }} style={styles.foto} />
+        ) : (
+          <View style={[styles.foto, styles.fotoIcone]}>
+            <Ionicons name={iconesPorCategoria[item.categoria]} size={64} color={tema.cores.textoSecundario} />
+          </View>
+        )}
+
+        <View style={styles.selos}>
+          <Text style={[styles.selo, { backgroundColor: cor }]}>{perdido ? 'PERDIDO' : 'ACHADO'}</Text>
+          {resolvido && <Text style={[styles.selo, styles.seloResolvido]}>RESOLVIDO</Text>}
+        </View>
+
+        <Text style={styles.titulo}>{item.titulo}</Text>
+        <Text style={styles.descricao}>{item.descricao}</Text>
+
+        <View style={styles.detalhes}>
+          <Text style={styles.linha}>Categoria: {item.categoria}</Text>
+          <Text style={styles.linha}>Local: {item.local}</Text>
+          <Text style={styles.linha}>Data: {data}</Text>
+          <Text style={styles.linha}>Publicado por: {item.nomeContato}</Text>
+        </View>
+
+        {!resolvido && <BotaoAcao texto={textoBotaoWhatsApp(item)} onPress={abrirWhatsApp} />}
+        <BotaoAcao texto="Compartilhar" vazado onPress={compartilhar} />
+      </ScrollView>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  container: { padding: tema.espacamento.grande, gap: tema.espacamento.medio },
+  centralizado: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: tema.espacamento.grande },
+  textoSecundario: { color: tema.cores.textoSecundario },
+  foto: { width: '100%', height: 220, borderRadius: tema.raio.medio },
+  fotoIcone: { backgroundColor: tema.cores.superficie, alignItems: 'center', justifyContent: 'center' },
+  selos: { flexDirection: 'row', gap: tema.espacamento.pequeno },
+  selo: {
+    color: tema.cores.branco,
+    fontSize: 12,
+    fontWeight: '700',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: tema.raio.pequeno,
+    overflow: 'hidden',
+  },
+  seloResolvido: { backgroundColor: tema.cores.textoSecundario },
+  titulo: { color: tema.cores.texto, fontSize: 22, fontWeight: '700' },
+  descricao: { color: tema.cores.texto, fontSize: 16 },
+  detalhes: {
+    gap: tema.espacamento.pequeno,
+    padding: tema.espacamento.medio,
+    borderRadius: tema.raio.medio,
+    backgroundColor: tema.cores.superficie,
+  },
+  linha: { color: tema.cores.texto, fontSize: 15 },
 });
