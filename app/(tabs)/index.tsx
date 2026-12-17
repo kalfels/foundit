@@ -5,6 +5,7 @@ import { Aviso } from '../../components/Aviso';
 import { CartaoItem } from '../../components/CartaoItem';
 import { Chip } from '../../components/Chip';
 import { useItens } from '../../contexts/ItensContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { tema } from '../../theme';
 import { filtrarItens, type FiltroTipo } from '../../utils/itens';
 import type { Item } from '../../types';
@@ -17,6 +18,7 @@ const filtros: { valor: FiltroTipo; texto: string }[] = [
 
 export default function MuralScreen() {
   const { itens, carregando, erro, carregarItens } = useItens();
+  const { usuario } = useAuth();
   const [tipo, setTipo] = useState<FiltroTipo>('todos');
   const [busca, setBusca] = useState('');
   const visiveis = useMemo(() => filtrarItens(itens, tipo, busca), [itens, tipo, busca]);
@@ -54,7 +56,7 @@ export default function MuralScreen() {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Publicar um item"
-        onPress={() => router.push('/novo')}
+        onPress={() => router.push(usuario ? '/novo' : { pathname: '/login', params: { next: 'novo' } })}
         style={styles.botaoPublicar}>
         <Text style={styles.textoPublicar}>+ Publicar</Text>
       </Pressable>
