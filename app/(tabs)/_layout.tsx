@@ -1,9 +1,15 @@
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Tabs } from 'expo-router/js-tabs';
+import { tema } from '../../theme';
 
 export default function TabsLayout() {
   return (
-    <Tabs>
+    <Tabs
+      screenOptions={{
+        sceneStyle: { backgroundColor: tema.cores.fundo },
+        tabBarActiveTintColor: tema.cores.principal,
+        tabBarInactiveTintColor: tema.cores.textoSecundario,
+      }}>
       <Tabs.Screen
         name="index"
         options={{
