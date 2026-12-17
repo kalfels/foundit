@@ -22,9 +22,9 @@ Guia: "A tela do mural com os 3 estados", "Testar os 3 estados". PDF: RF02, crit
 - Filtro, busca e cartão final (etapa 07).
 
 ## Critério de pronto
-- [ ] Com a API ligada: lista aparece
-- [ ] Com a API desligada: mensagem de erro e botão "Tentar de novo"
-- [ ] Com `"itens": []` no `db.json`: mensagem de vazio
+- [x] Com a API ligada: lista aparece
+- [x] Com a API desligada: mensagem de erro e botão "Tentar de novo"
+- [x] Com `"itens": []` no `db.json`: mensagem de vazio
 - [ ] `npx tsc --noEmit` sem erros
 
 ## Commit
