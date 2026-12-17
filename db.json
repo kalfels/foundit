@@ -52,24 +52,6 @@
       "whatsapp": "48999990002"
     },
     {
-      "id": "4",
-      "tipo": "perdido",
-      "titulo": "Celular Samsung azul",
-      "descricao": "Capinha azul transparente. Perdido durante a corrida no fim da tarde.",
-      "categoria": "Eletrônicos",
-      "local": "Salseiros, trecho da rua principal",
-      "coordenada": {
-        "latitude": -26.9301,
-        "longitude": -48.6523
-      },
-      "foto": "",
-      "status": "resolvido",
-      "criadoEm": "2026-11-23T20:40:00.000Z",
-      "usuarioId": "1",
-      "nomeContato": "Ana",
-      "whatsapp": "48999990001"
-    },
-    {
       "id": "5",
       "tipo": "achado",
       "titulo": "Blusa de moletom cinza",
@@ -128,7 +110,7 @@
       "local": "Centro",
       "foto": "file:///var/mobile/Containers/Data/Application/ADBADD04-64DA-400F-A9CC-EBB4482FD83F/Library/Caches/ExponentExperienceData/@anonymous/foundit-dcab6202-9955-4c2a-92c1-ef9d7fc18c46/Camera/49EF74FC-0653-4708-95E2-CFFD712799B4.jpg",
       "coordenada": null,
-      "status": "aberto",
+      "status": "resolvido",
       "criadoEm": "2026-12-17T19:12:32.839Z",
       "usuarioId": "1",
       "nomeContato": "Ana",
