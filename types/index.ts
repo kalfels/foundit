@@ -25,6 +25,8 @@ export type Item = {
   whatsapp: string;
 };
 
+export type NovoItem = Omit<Item, 'id'>;
+
 export type Usuario = {
   id: string;
   nome: string;
