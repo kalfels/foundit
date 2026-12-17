@@ -1,17 +1,22 @@
 import Ionicons from '@react-native-vector-icons/ionicons';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Alert, Image, Linking, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { Aviso } from '../../components/Aviso';
 import { BotaoAcao } from '../../components/BotaoAcao';
 import { iconesPorCategoria } from '../../components/CartaoItem';
+import { useAuth } from '../../contexts/AuthContext';
 import { useItens } from '../../contexts/ItensContext';
 import { tema } from '../../theme';
 import { montarLinkWhatsApp, textoBotaoWhatsApp } from '../../utils/whatsapp';
 
 export default function ItemScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { itens, carregando } = useItens();
+  const router = useRouter();
+  const { usuario } = useAuth();
+  const { itens, carregando, marcarResolvido, apagar } = useItens();
+  const [executando, setExecutando] = useState(false);
   const item = itens.find((i) => i.id === id);
 
   if (!item) {
@@ -24,6 +29,7 @@ export default function ItemScreen() {
 
   const perdido = item.tipo === 'perdido';
   const resolvido = item.status === 'resolvido';
+  const ehDono = usuario?.id === item.usuarioId;
   const cor = perdido ? tema.cores.perdido : tema.cores.achado;
   const data = new Date(item.criadoEm).toLocaleDateString('pt-BR');
 
@@ -33,6 +39,35 @@ export default function ItemScreen() {
     } catch {
       Alert.alert('Não foi possível abrir o WhatsApp', 'Verifique se o aplicativo está instalado.');
     }
+  }
+
+  async function resolver() {
+    setExecutando(true);
+    try {
+      await marcarResolvido(item!.id);
+    } catch (e) {
+      Alert.alert('Não foi possível marcar como resolvido', e instanceof Error ? e.message : 'Tente de novo.');
+    } finally {
+      setExecutando(false);
+    }
+  }
+
+  async function apagarAnuncio() {
+    setExecutando(true);
+    try {
+      await apagar(item!.id);
+      router.back();
+    } catch (e) {
+      Alert.alert('Não foi possível apagar o anúncio', e instanceof Error ? e.message : 'Tente de novo.');
+      setExecutando(false);
+    }
+  }
+
+  function confirmarApagar() {
+    Alert.alert('Apagar anúncio', 'Tem certeza? Essa ação não pode ser desfeita.', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Apagar', style: 'destructive', onPress: apagarAnuncio },
+    ]);
   }
 
   async function compartilhar() {
@@ -88,8 +123,17 @@ export default function ItemScreen() {
           </MapView>
         )}
 
-        {!resolvido && <BotaoAcao texto={textoBotaoWhatsApp(item)} onPress={abrirWhatsApp} />}
+        {!resolvido && !ehDono && <BotaoAcao texto={textoBotaoWhatsApp(item)} onPress={abrirWhatsApp} />}
         <BotaoAcao texto="Compartilhar" vazado onPress={compartilhar} />
+
+        {ehDono && (
+          <>
+            {!resolvido && (
+              <BotaoAcao texto="Marcar como resolvido" carregando={executando} onPress={resolver} />
+            )}
+            <BotaoAcao texto="Apagar anúncio" vazado carregando={executando} onPress={confirmarApagar} />
+          </>
+        )}
       </ScrollView>
     </>
   );
