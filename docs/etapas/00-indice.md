@@ -12,7 +12,7 @@ Cada arquivo desta pasta é uma etapa. Execute uma por vez, na ordem.
 | 06 | 06-mural-lista.md | Mural com FlatList e estados | feature/mural | RF02 |
 | 07 | 07-mural-filtro-busca.md | Cartão, filtro, busca, resolvidos | feature/mural | RF02 |
 | 08 | 08-detalhe-whatsapp.md | Detalhe, WhatsApp e compartilhar | feature/mural | RF03, RF04 |
-| 09 | 09-mapa.md | Mapa do bairro | feature/mural | RF05 |
+| 09 | 09-mapa.md | Mapa do bairro | feature/mapa | RF05 |
 | 10 | 10-login-authcontext.md | Login, AuthContext, SecureStore | feature/publicar | RF06 |
 | 11 | 11-perfil-rotas-protegidas.md | Perfil e rotas protegidas | feature/publicar | RF01, RF06 |
 | 12 | 12-formulario.md | Formulário RHF + Zod | feature/publicar | RF07 |
