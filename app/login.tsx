@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useAuth } from '../contexts/AuthContext';
 import { tema } from '../theme';
 
 export default function LoginScreen() {
-  const router = useRouter();
+  const { next } = useLocalSearchParams<{ next?: string }>();
   const { entrar } = useAuth();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -20,8 +20,11 @@ export default function LoginScreen() {
     setErro(null);
     setEnviando(true);
     try {
+      // Ao entrar, o Stack.Protected remove esta tela; por isso não usamos router.back().
       await entrar(email.trim(), senha);
-      router.back();
+      if (next === 'novo') {
+        router.push('/novo');
+      }
     } catch (e) {
       setErro(e instanceof Error ? e.message : 'Não foi possível entrar.');
     } finally {
