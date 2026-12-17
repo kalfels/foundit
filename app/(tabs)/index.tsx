@@ -5,6 +5,7 @@ import { Aviso } from '../../components/Aviso';
 import { CartaoItem } from '../../components/CartaoItem';
 import { Chip } from '../../components/Chip';
 import { useItens } from '../../contexts/ItensContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { tema } from '../../theme';
 import { filtrarItens, type FiltroTipo } from '../../utils/itens';
 import type { Item } from '../../types';
@@ -17,9 +18,15 @@ const filtros: { valor: FiltroTipo; texto: string }[] = [
 
 export default function MuralScreen() {
   const { itens, carregando, erro, carregarItens } = useItens();
+  const { sair } = useAuth();
   const [tipo, setTipo] = useState<FiltroTipo>('todos');
   const [busca, setBusca] = useState('');
   const visiveis = useMemo(() => filtrarItens(itens, tipo, busca), [itens, tipo, busca]);
+
+  async function onSair() {
+    await sair();
+    router.push('/login');
+  }
 
   return (
     <View style={styles.container}>
@@ -50,6 +57,24 @@ export default function MuralScreen() {
         erro={erro}
         carregarItens={carregarItens}
       />
+
+      {/* Botões temporários para testar o login e o logout; remover na etapa 11 */}
+      <View style={styles.botoesTeste}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Entrar na conta"
+          onPress={() => router.push('/login')}
+          style={styles.botaoEntrar}>
+          <Text style={styles.textoSair}>Entrar</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Sair da conta"
+          onPress={onSair}
+          style={styles.botaoSair}>
+          <Text style={styles.textoSair}>Sair</Text>
+        </Pressable>
+      </View>
 
       <Pressable
         accessibilityRole="button"
@@ -131,4 +156,24 @@ const styles = StyleSheet.create({
     backgroundColor: tema.cores.principal,
   },
   textoPublicar: { color: tema.cores.branco, fontWeight: '700' },
+  botaoSair: {
+    paddingHorizontal: tema.espacamento.medio,
+    paddingVertical: tema.espacamento.medio,
+    borderRadius: tema.raio.grande,
+    backgroundColor: tema.cores.textoSecundario,
+  },
+  botaoEntrar: {
+    paddingHorizontal: tema.espacamento.medio,
+    paddingVertical: tema.espacamento.medio,
+    borderRadius: tema.raio.grande,
+    backgroundColor: tema.cores.achado,
+  },
+  botoesTeste: {
+    position: 'absolute',
+    left: tema.espacamento.medio,
+    bottom: tema.espacamento.medio,
+    flexDirection: 'row',
+    gap: tema.espacamento.pequeno,
+  },
+  textoSair: { color: tema.cores.branco, fontWeight: '700' },
 });
