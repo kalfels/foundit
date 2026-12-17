@@ -18,7 +18,7 @@ Guia: "Instalar e criar o componente Mapa", "A aba Mapa", "O mapa pequeno no det
 - [x] Em `app/(tabs)/mapa.tsx`: filtrar `status === 'aberto'` e itens com coordenada, e mostrar `Mapa`
 - [x] Em `app/item/[id].tsx`: mostrar um mapa pequeno só se o item tiver coordenada
 - [x] Testar no Expo Go no celular (o mapa não funciona no navegador)
-- [ ] Fazer o merge de `feature/mapa` na `develop`
+- [x] Fazer o merge de `feature/mapa` na `develop`
 
 ## Fora do escopo
 - Chave do Google Maps (só para o APK, etapa 18).
@@ -27,7 +27,7 @@ Guia: "Instalar e criar o componente Mapa", "A aba Mapa", "O mapa pequeno no det
 - [x] Um alfinete por item aberto com coordenada
 - [x] Tocar no balão abre o detalhe
 - [x] Itens sem coordenada não aparecem no mapa
-- [ ] Merge da `feature/mapa` feito na `develop`
+- [x] Merge da `feature/mapa` feito na `develop`
 
 ## Commit
 `feat: mapa com alfinetes que abrem o detalhe`
