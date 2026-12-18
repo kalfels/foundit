@@ -42,8 +42,17 @@ export function Mapa({ itens, onSelecionar }: MapaProps) {
 
 const styles = StyleSheet.create({
   mapa: { flex: 1 },
-  balao: { width: 200, padding: tema.espacamento.pequeno, gap: 4 },
+  balao: {
+    width: 200,
+    padding: tema.espacamento.pequeno,
+    gap: 4,
+    backgroundColor: tema.cores.superficie,
+    borderWidth: tema.borda.grossa,
+    borderColor: tema.cores.borda,
+    borderRadius: tema.raio.medio,
+    ...tema.sombraGibi,
+  },
   titulo: { fontWeight: '700', color: tema.cores.texto },
   local: { color: tema.cores.textoSecundario },
-  toque: { color: tema.cores.principal, marginTop: 4, fontSize: 12 },
+  toque: { color: tema.cores.azulRetro, fontWeight: '700', marginTop: 4, fontSize: 12 },
 });

@@ -8,8 +8,9 @@ export function Rotas() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: tema.cores.principal },
-        headerTintColor: tema.cores.branco,
+        headerStyle: { backgroundColor: tema.cores.superficie },
+        headerTintColor: tema.cores.texto,
+        headerTitleStyle: { color: tema.cores.texto, fontFamily: tema.fontes.titulo, fontSize: 24 },
         contentStyle: { backgroundColor: tema.cores.fundo },
       }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
