@@ -14,7 +14,7 @@ export function Rotas() {
         contentStyle: { backgroundColor: tema.cores.fundo },
       }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="item/[id]" options={{ title: 'Detalhe' }} />
+      <Stack.Screen name="item/[id]" options={{ title: 'Detalhe', headerBackTitle: 'Voltar' }} />
       <Stack.Protected guard={!!usuario}>
         <Stack.Screen name="novo" options={{ presentation: 'modal', title: 'Publicar' }} />
       </Stack.Protected>
