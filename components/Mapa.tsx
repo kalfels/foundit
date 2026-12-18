@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from 'react';
 import MapView, { Callout, Marker, type Region } from 'react-native-maps';
 import { StyleSheet, Text, View } from 'react-native';
 import { tema } from '../theme';
@@ -18,9 +19,41 @@ type MapaProps = {
   onSelecionar: (item: ItemNoMapa) => void;
 };
 
+// Zoom usado quando há um único pino, para não aproximar além do bairro
+const ZOOM_PIN_UNICO = 0.01;
+
 export function Mapa({ itens, onSelecionar }: MapaProps) {
+  const mapaRef = useRef<MapView>(null);
+
+  // Amplia ou reduz o mapa para caber todos os pinos abertos
+  const enquadrar = useCallback(() => {
+    if (itens.length === 0) return;
+    if (itens.length === 1) {
+      mapaRef.current?.animateToRegion(
+        { ...itens[0].coordenada, latitudeDelta: ZOOM_PIN_UNICO, longitudeDelta: ZOOM_PIN_UNICO },
+        400
+      );
+      return;
+    }
+    mapaRef.current?.fitToCoordinates(
+      itens.map((item) => item.coordenada),
+      {
+        edgePadding: { top: 80, right: 80, bottom: 80, left: 80 },
+        animated: true,
+      }
+    );
+  }, [itens]);
+
+  useEffect(() => {
+    enquadrar();
+  }, [enquadrar]);
+
   return (
-    <MapView style={styles.mapa} initialRegion={CENTRO_CIDADE}>
+    <MapView
+      ref={mapaRef}
+      style={styles.mapa}
+      initialRegion={CENTRO_CIDADE}
+      onMapReady={enquadrar}>
       {itens.map((item) => (
         <Marker
           key={item.id}
