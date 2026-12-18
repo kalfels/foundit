@@ -37,6 +37,14 @@
         {
           "locationWhenInUsePermission": "Permitir que o FoundIt! use sua localização para marcar onde o item foi perdido ou achado."
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash_screen.jpeg",
+          "resizeMode": "cover",
+          "backgroundColor": "#F2E8D0"
+        }
       ]
     ]
   }

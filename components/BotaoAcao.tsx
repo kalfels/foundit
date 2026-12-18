@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { ActivityIndicator, Animated, Pressable, StyleSheet, Text } from 'react-native';
 import { tema } from '../theme';
 
@@ -10,7 +10,7 @@ type BotaoAcaoProps = {
 };
 
 export function BotaoAcao({ texto, onPress, vazado = false, carregando = false }: BotaoAcaoProps) {
-  const escala = useRef(new Animated.Value(1)).current;
+  const [escala] = useState(() => new Animated.Value(1));
 
   const animar = (valor: number) =>
     Animated.spring(escala, { toValue: valor, useNativeDriver: true }).start();

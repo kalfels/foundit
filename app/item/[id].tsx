@@ -1,11 +1,10 @@
-import Ionicons from '@react-native-vector-icons/ionicons';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Image, Linking, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { Aviso } from '../../components/Aviso';
 import { BotaoAcao } from '../../components/BotaoAcao';
-import { iconesPorCategoria } from '../../components/CartaoItem';
+import { IconeCategoria } from '../../components/IconeCategoria';
 import { useAuth } from '../../contexts/AuthContext';
 import { useItens } from '../../contexts/ItensContext';
 import { tema } from '../../theme';
@@ -88,7 +87,7 @@ export default function ItemScreen() {
           <Image source={{ uri: item.foto }} style={styles.foto} />
         ) : (
           <View style={[styles.foto, styles.fotoIcone]}>
-            <Ionicons name={iconesPorCategoria[item.categoria]} size={64} color={tema.cores.textoSecundario} />
+            <IconeCategoria categoria={item.categoria} tamanho={96} />
           </View>
         )}
 

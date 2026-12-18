@@ -1,5 +1,5 @@
 ## Project context
-Generated: December 17, 2026 by [codebase-mcp](https://github.com/Dipanshu-js/codebase-mcp)
+Generated: December 18, 2026 by [codebase-mcp](https://github.com/Dipanshu-js/codebase-mcp)
 
 **foundit** v1.0.0
 
@@ -12,29 +12,75 @@ Generated: December 17, 2026 by [codebase-mcp](https://github.com/Dipanshu-js/co
 ```
 ├── .claude/  # 1 files
 │   └── settings.json
+├── .expo/  # 2 files
+│   ├── devices.json
+│   └── README.md
 ├── .github/  # 1 files
 │   └── copilot-instructions.md
-├── assets/  # 6 files
+├── .vscode/  # 0 files
+├── app/  # 5 files
+│   ├── (tabs)/  # 4 files
+│   ├── item/  # 1 files
+│   ├── _layout.tsx
+│   ├── login.tsx
+│   └── novo.tsx
+├── assets/  # 8 files
 │   ├── android-icon-background.png
 │   ├── android-icon-foreground.png
 │   ├── android-icon-monochrome.png
 │   ├── favicon.png
+│   ├── foundit-vintage.jpg
 │   ├── icon.png
+│   ├── splash_screen.jpeg
 │   └── splash-icon.png
-├── docs/  # 3 files
+├── components/  # 8 files
+│   ├── Aviso.tsx
+│   ├── BotaoAcao.tsx
+│   ├── CameraCaptura.tsx
+│   ├── CampoTexto.tsx
+│   ├── CartaoItem.tsx
+│   ├── Chip.tsx
+│   ├── Mapa.tsx
+│   └── Rotas.tsx
+├── contexts/  # 3 files
+│   ├── AuthContext.tsx
+│   ├── ItensContext.tsx
+│   └── RascunhoContext.tsx
+├── docs/  # 4 files
 │   ├── etapas/  # 21 files
+│   ├── extras/  # 1 files
 │   ├── constituicao.md
 │   └── requisitos.md
+├── hooks/  # 1 files
+│   └── useLocalizacao.ts
+├── schemas/  # 1 files
+│   └── item.ts
+├── services/  # 4 files
+│   ├── api.ts
+│   ├── auth.ts
+│   ├── itens.ts
+│   └── sessao.ts
+├── types/  # 1 files
+│   └── index.ts
+├── utils/  # 2 files
+│   ├── itens.ts
+│   └── whatsapp.ts
+├── .env
+├── .env.example
 ├── .gitignore
 ├── AGENTS.md
 ├── app.json
-├── App.tsx
-├── index.ts
+├── CONTEXT.md
+├── db.json
 ├── LICENSE
 ├── package-lock.json
 ├── package.json
+├── theme.ts
 └── tsconfig.json
 ```
+
+## Components & modules
+**Components** (16): _layout, _layout, (tabs), [id], Aviso, BotaoAcao, CameraCaptura, CampoTexto, CartaoItem, Chip, login, mapa, Mapa, novo, perfil, Rotas
 
 ## Conventions
 - No strong conventions detected

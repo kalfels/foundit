@@ -1,14 +1,19 @@
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Tabs } from 'expo-router/js-tabs';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet } from 'react-native';
 import { tema } from '../../theme';
 
 export default function TabsLayout() {
   return (
+    <SafeAreaView edges={['top']} style={styles.area}>
     <Tabs
       screenOptions={{
+        headerShown: false,
         sceneStyle: { backgroundColor: tema.cores.fundo },
         tabBarActiveTintColor: tema.cores.principal,
         tabBarInactiveTintColor: tema.cores.textoSecundario,
+        tabBarStyle: { backgroundColor: tema.cores.superficie, borderTopWidth: 2, borderTopColor: tema.cores.borda },
       }}>
       <Tabs.Screen
         name="index"
@@ -32,5 +37,10 @@ export default function TabsLayout() {
         }}
       />
     </Tabs>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  area: { flex: 1, backgroundColor: tema.cores.fundo },
+});
